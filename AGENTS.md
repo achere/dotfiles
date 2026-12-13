@@ -23,4 +23,10 @@ holds only what these configs reference; `Brewfile.extras` is optional apps.
   `template=` takes a file path and aerc templates can run commands. It sets
   `XDG_CONFIG_HOME` for aerc; without it aerc writes default config into
   `~/Library/Preferences/aerc`.
+- herdr plugins (`herdr/.config/herdr/plugins/`): test with
+  `prove plugins/panes/*.t` and `bash plugins/numbering/renumber_test.sh`.
+  Try live changes in a throwaway `herdr --session <name> server` (it runs
+  these plugins too), never in the default session. API surprises:
+  `pane.move` out of a zoomed tab returns `changed: false` with a reason, not
+  an error; `layout.apply` starts new shells and does not move panes.
 - Design history: `docs/superpowers/`.

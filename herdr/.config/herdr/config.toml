@@ -277,6 +277,17 @@ type = "plugin_action"
 command = "dotfiles.panes.focus-right"
 description = "focus pane right"
 
+# tmux `prefix .` (move-window), which herdr does not have: herdr moves panes
+# between spaces but not tabs. The panes plugin (plugins/panes/move-tab.pl)
+# lists the spaces in a popup; 1-9 moves the focused tab there, n to a new
+# space, any other key cancels. Its panes keep running and its splits come
+# back at the same ratios. Focus stays here, as in tmux.
+[[keys.command]]
+key = "prefix+period"
+type = "plugin_action"
+command = "dotfiles.panes.move-tab"
+description = "move tab to space"
+
 # plugins/panes/Panes.pm repaints pane borders and scrollbars with one-dark's
 # colours (%PALETTE there); change them too if this changes.
 [theme]

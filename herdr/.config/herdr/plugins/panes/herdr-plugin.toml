@@ -1,6 +1,7 @@
 # herdr panes plugin: tmux's `prefix q` (display-panes), a copy mode with
-# relative line numbers (prefix+]), and tmux's prefix+h/j/k/l, which go back
-# to the neighbour focused last. The first two open a full-size popup that
+# relative line numbers (prefix+]), tmux's prefix+h/j/k/l, which go back
+# to the neighbour focused last, and tmux's `prefix .` (move-window), which
+# moves the tab to another space from a small menu popup. The first two open a full-size popup that
 # repaints the panes underneath, and that frame must be built before it opens
 # (see the header of display-panes.pl) - so a plugin rather than a plain
 # `type = "popup"` keybinding: only a plugin can open a popup from a script,
@@ -12,7 +13,7 @@ id = "dotfiles.panes"
 name = "Panes"
 version = "0.2.0"
 min_herdr_version = "0.9.1"
-description = "tmux display-panes, a copy mode with relative line numbers, and tmux's pane focus by direction"
+description = "tmux display-panes, a copy mode with relative line numbers, tmux's pane focus by direction, and moving a tab to another space"
 platforms = ["macos"]
 
 # Bound to prefix+q in config.toml.
@@ -47,6 +48,12 @@ command = ["perl", "focus.pl", "up"]
 id = "focus-right"
 title = "Focus pane right"
 command = ["perl", "focus.pl", "right"]
+
+# Bound to prefix+. in config.toml: move the focused tab to another space.
+[[actions]]
+id = "move-tab"
+title = "Move tab to space"
+command = ["perl", "move-tab.pl", "show"]
 
 # Copy mode pauses when a prefix binding takes focus elsewhere; this reopens
 # it when its pane gets focus back (and keeps the focus history last_pane
@@ -84,3 +91,10 @@ placement = "popup"
 width = "100%"
 height = "100%"
 command = ["/bin/sh", "-c", "stty -icanon -echo -isig -iexten -ixon -icrnl min 1 time 0; cat \"$COPY_MODE_STATE/frame\"; exec perl copy-mode.pl run"]
+
+# move-tab.pl's menu of spaces. `show` sizes it to the menu when it opens it.
+[[panes]]
+id = "move-tab"
+title = "move tab"
+placement = "popup"
+command = ["/bin/sh", "-c", "stty -icanon -echo min 1 time 0; exec perl move-tab.pl pick"]
