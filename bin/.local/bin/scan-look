@@ -1,0 +1,22 @@
+#!/bin/sh
+# scan-look: make phone photos of documents look scanned.
+# usage: scan-look [-g] FILE...      (-g = grayscale)
+# Writes FILE-scan.jpg next to each input; skips inputs that already end in -scan.jpg.
+#   find . -name '*.jpg' -print0 | xargs -0 -P4 scan-look
+# How: the lighting is estimated from a tiny dilated copy (dark text vanishes, shaded
+# form areas stay), divided out so the paper turns white, then levels, then deskew.
+# shortcut: assumes the page fills the frame; no crop or perspective fix, add -crop/-distort if needed.
+
+g=
+[ "$1" = -g ] && { g="-colorspace Gray"; shift; }
+[ $# -gt 0 ] || { echo "usage: scan-look [-g] FILE..." >&2; exit 2; }
+
+rc=0
+for f in "$@"; do
+  case $f in *-scan.jpg) continue ;; esac
+  magick "$f" -auto-orient $g -set option:full '%wx%h!' \
+    \( +clone -resize 6.25% -morphology Dilate Disk:25 -blur 0x3 -resize '%[option:full]' \) \
+    -compose Divide_Src -composite -level 10%,92% -deskew 40% +repage \
+    -quality 85 "${f%.*}-scan.jpg" || { echo "scan-look: failed: $f" >&2; rc=1; }
+done
+exit $rc

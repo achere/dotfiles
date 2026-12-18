@@ -19,8 +19,11 @@ brew install stow
 #    applies to ~/.config/herdr, which holds herdr.sock, herdr-client.sock,
 #    session.json and .plugins.lock - live sockets and session state.
 #    aerc's :new-account wizard writes accounts.conf into ~/.config/aerc.
+#    ~/.local/bin gets installers' binaries (claude, sweatshop, ...); folded,
+#    they would land in the repo.
 mkdir -p "$HOME/.config/tmux" "$HOME/.config/kitty" "$HOME/.config/ghostty" \
-         "$HOME/.config/lazygit" "$HOME/.config/herdr" "$HOME/.config/aerc"
+         "$HOME/.config/lazygit" "$HOME/.config/herdr" "$HOME/.config/aerc" \
+         "$HOME/.local/bin"
 
 # 4. link the packages
 cd "$DOTFILES"
@@ -30,8 +33,8 @@ cd "$DOTFILES"
 #    behind in ~/.config, dangling and invisible. -R clears those orphans. On a
 #    machine that has never been stowed the unstow half is a no-op, so this is
 #    also correct on a fresh install.
-stow -n -R -v tmux kitty ghostty zsh lazygit starship herdr git aerc goimapnotify   # dry run first, always
-stow -R -v tmux kitty ghostty zsh lazygit starship herdr git aerc goimapnotify
+stow -n -R -v tmux kitty ghostty zsh lazygit starship herdr git aerc goimapnotify bin   # dry run first, always
+stow -R -v tmux kitty ghostty zsh lazygit starship herdr git aerc goimapnotify bin
 #    aerc refuses an accounts.conf that group or others can read, and git
 #    checks files out as 0644. The file holds no secret (Keychain instead).
 chmod 600 "$DOTFILES/aerc/.config/aerc/accounts.conf"
