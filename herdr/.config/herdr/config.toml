@@ -288,6 +288,16 @@ type = "plugin_action"
 command = "dotfiles.panes.move-tab"
 description = "move tab to space"
 
+# tmux `prefix l` (last-window): back to the space and tab you left last.
+# herdr has next/previous tab but no last one. The panes plugin picks it from
+# the focus records its pane.focused hook keeps (plugins/panes/last-tab.pl).
+# prefix+l is taken by the pane focus above.
+[[keys.command]]
+key = "prefix+tab"
+type = "plugin_action"
+command = "dotfiles.panes.last-tab"
+description = "last tab"
+
 # plugins/panes/Panes.pm repaints pane borders and scrollbars with one-dark's
 # colours (%PALETTE there); change them too if this changes.
 [theme]

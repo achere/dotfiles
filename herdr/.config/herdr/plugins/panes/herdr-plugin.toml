@@ -1,8 +1,9 @@
 # herdr panes plugin: tmux's `prefix q` (display-panes), a copy mode with
 # relative line numbers (prefix+]), tmux's prefix+h/j/k/l, which go back
-# to the neighbour focused last, and tmux's `prefix .` (move-window), which
-# moves the tab to another space from a small menu popup. The first two open a full-size popup that
-# repaints the panes underneath, and that frame must be built before it opens
+# to the neighbour focused last, tmux's `prefix .` (move-window), which
+# moves the tab to another space from a small menu popup, and a last-window
+# toggle between spaces and tabs (prefix+tab). The first two open a full-size
+# popup that repaints the panes underneath, and that frame must be built before it opens
 # (see the header of display-panes.pl) - so a plugin rather than a plain
 # `type = "popup"` keybinding: only a plugin can open a popup from a script,
 # there is no API to open one with an arbitrary command.
@@ -11,9 +12,9 @@
 # this plugin directory, so the scripts resolve without a path.
 id = "dotfiles.panes"
 name = "Panes"
-version = "0.2.0"
+version = "0.3.0"
 min_herdr_version = "0.9.1"
-description = "tmux display-panes, a copy mode with relative line numbers, tmux's pane focus by direction, and moving a tab to another space"
+description = "tmux display-panes, a copy mode with relative line numbers, tmux's pane focus by direction, moving a tab to another space, and back to the last space and tab"
 platforms = ["macos"]
 
 # Bound to prefix+q in config.toml.
@@ -54,6 +55,12 @@ command = ["perl", "focus.pl", "right"]
 id = "move-tab"
 title = "Move tab to space"
 command = ["perl", "move-tab.pl", "show"]
+
+# Bound to prefix+tab in config.toml: back to the space and tab left last.
+[[actions]]
+id = "last-tab"
+title = "Last tab"
+command = ["perl", "last-tab.pl"]
 
 # Copy mode pauses when a prefix binding takes focus elsewhere; this reopens
 # it when its pane gets focus back (and keeps the focus history last_pane

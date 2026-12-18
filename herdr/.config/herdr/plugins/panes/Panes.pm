@@ -17,7 +17,7 @@ use Socket qw(AF_UNIX SOCK_STREAM pack_sockaddr_un);
 use Time::HiRes qw(time);
 
 our @EXPORT = qw(
-  %PALETTE layout direction_target stamps_after focus_call scrollbar_thumb frame_start pane_lines pane_chrome
+  %PALETTE layout direction_target last_tab stamps_after focus_call scrollbar_thumb frame_start pane_lines pane_chrome
   frame_end api fence marker drop_marker marked wait_marker pane_text open_after_render
   session_dir read_stamps stamp make_state remove_state write_file read_lines json
 );
@@ -125,6 +125,20 @@ sub direction_target {
         $best = $p if !$best || $stamps->{ $p->{id} } > $stamps->{ $best->{id} };
     }
     return $best ? $best->{id} : undef;
+}
+
+# prefix+tab, tmux's last-window: the tab to go back to from pane $from - the
+# one holding the newest focus record ($stamps: pane id => time) among the
+# panes outside $from's tab, in any space. Arriving in a tab, or in a space,
+# records its pane (the pane.focused hook), so that is where you were last.
+# undef: no other tab has a record.
+sub last_tab {
+    my ($panes, $from, $stamps) = @_;
+    my ($me) = grep { $_->{pane_id} eq $from } @$panes or return;
+    my ($best) = sort { $stamps->{ $b->{pane_id} } <=> $stamps->{ $a->{pane_id} } }
+      grep { $_->{tab_id} ne $me->{tab_id} && defined $stamps->{ $_->{pane_id} } }
+      @$panes;
+    return $best && $best->{tab_id};
 }
 
 # The focus records after @panes got focus, in that order, at $now. Panes
