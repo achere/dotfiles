@@ -29,3 +29,4 @@ brew "worktrunk"                    # git worktree manager (wt)
 cask "kitty"                        # kitty.conf
 cask "ghostty"                      # ghostty config
 cask "font-fira-code-nerd-font"     # kitty.conf / ghostty config font
+cask "font-dejavu"                  # ~/Code/misc/pdf-edit/edit_pdf.py: reads and redraws PDF text set in DejaVu
